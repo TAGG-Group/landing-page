@@ -13,7 +13,7 @@ const techs = [
 ];
 
 const badges = [
-  { label: "120+ projets livrés", color: "#2BA99B" },
+  { label: "10+ projets livrés", color: "#2BA99B" },
   { label: "Agile & Scrum", color: "#E05742" },
   { label: "Code open source", color: "#F5A623" },
 ];

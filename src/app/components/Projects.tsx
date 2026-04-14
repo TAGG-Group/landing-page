@@ -1,5 +1,5 @@
-import { motion, useInView } from "motion/react";
-import { useRef } from "react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useRef, useState } from "react";
 import { CardStack, Product } from "../../components/kokonutui/card-stack";
 import fulserImg from "../../assets/fulser.png";
 import juspayImg from "../../assets/juspay.png";
@@ -76,6 +76,7 @@ const projects: Product[] = [
 export function Projects() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
+  const [hoveredProject, setHoveredProject] = useState<Product | null>(null);
 
   return (
     <section id="projects" className="py-24 bg-white overflow-hidden relative">
@@ -91,18 +92,39 @@ export function Projects() {
             <span className="inline-block text-[#2BA99B] text-sm tracking-widest uppercase mb-3 font-mono">
               // nos_realisations
             </span>
-            <h2 className="text-4xl md:text-5xl text-gray-900 mb-6 font-extrabold leading-tight">
-              Des projets qui{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2BA99B] to-[#1A8A7D]">
-                parlent d'eux-mêmes.
-              </span>
-            </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-6">
-              Nous avons accompagné de nombreuses entreprises dans leur transformation digitale.
-              Chaque carte représente une solution unique, conçue pour répondre à un défi spécifique.
-            </p>
-            <div className="space-y-4 mb-8 text-gray-500 italic text-sm">
-              <p>Survolez les cartes pour les distribuer, cliquez pour zoomer sur un projet.</p>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={hoveredProject?.id || "default"}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+              >
+                <h2 className="text-4xl md:text-5xl text-gray-900 mb-6 font-extrabold leading-tight">
+                  {hoveredProject ? (
+                    hoveredProject.title
+                  ) : (
+                    <>
+                      Des projets qui{" "}
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2BA99B] to-[#1A8A7D]">
+                        parlent d'eux-mêmes.
+                      </span>
+                    </>
+                  )}
+                </h2>
+                <p className="text-gray-600 text-lg leading-relaxed mb-6">
+                  {hoveredProject ? (
+                    hoveredProject.description
+                  ) : (
+                    "Nous avons accompagné de nombreuses entreprises dans leur transformation digitale. Chaque carte représente une solution unique, conçue pour répondre à un défi spécifique."
+                  )}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mb-8 text-gray-500 italic text-sm">
+              <p>Survolez les cartes pour les distribuer et découvrir nos projets.</p>
             </div>
 
             <button
@@ -121,7 +143,7 @@ export function Projects() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative"
           >
-            <CardStack items={projects} />
+            <CardStack items={projects} onHover={setHoveredProject} />
           </motion.div>
         </div>
       </div>

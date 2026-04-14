@@ -2,6 +2,20 @@ import { motion } from "motion/react";
 import { ArrowRight, ChevronDown, Code2, Smartphone, Globe } from "lucide-react";
 import { IntegrationDiagram } from "./IntegrationDiagram";
 
+// Import stack logos
+import orderBurkina from "../../assets/order-burkina.png";
+import ordreSenegal from "../../assets/ordre-senegal.png";
+import sunuDroit from "../../assets/sunudroitTech_transparent.png";
+
+const stackItems = [
+  { type: "image", src: orderBurkina, alt: "Order Burkina" },
+  { type: "image", src: ordreSenegal, alt: "Ordre Sénégal", scale: 1.5 },
+  { type: "text", content: "SunuDroit Tech" },
+  { type: "text", content: "Jus-Pay" },
+  { type: "text", content: "Fulserproperties" },
+  { type: "text", content: "Zes-senegal" },
+];
+
 const heroImage = "https://images.unsplash.com/photo-1760548425425-e42e77fa38f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzb2Z0d2FyZSUyMGRldmVsb3BtZW50JTIwY29kaW5nJTIwZGFyayUyMG1vZGVybnxlbnwxfHx8fDE3NzI5NzIzODZ8MA&ixlib=rb-4.1.0&q=80&w=1080";
 
 const floatingBadges = [
@@ -147,7 +161,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 hover:text-[#2BA99B] transition-colors"
+        className="absolute bottom-24 md:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 hover:text-[#2BA99B] transition-colors"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}
@@ -161,29 +175,53 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-4 left-0 right-0 border-t border-white/5 bg-white/[0.02] backdrop-blur-sm hidden md:block"
+        className="absolute bottom-0 left-0 right-0 border-t border-white/5 bg-[#060D14]/80 backdrop-blur-md z-20"
       >
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2 overflow-hidden">
-            <span className="text-[10px] font-mono text-white/20 uppercase tracking-[0.2em] whitespace-nowrap mr-6">
-              Stack de Déploiement :
+        <div className="max-w-7xl mx-auto px-6 py-2 md:py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2 overflow-hidden flex-1 relative">
+            <span className="text-[12px] font-mono text-white/20 uppercase tracking-[0.2em] whitespace-nowrap mr-6 bg-[#060D14]/80 backdrop-blur-sm z-10 hidden md:block">
+              Nos partenaires
             </span>
-            <div className="flex items-center gap-8 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
-              {["Next.js", "OpenAI", "AWS", "Docker", "Tailwind", "PostgreSQL", "Flutter"].map((brand) => (
-                <span key={brand} className="text-white text-[11px] font-mono tracking-tighter whitespace-nowrap">
-                  {brand}
-                </span>
-              ))}
+            <div
+              className="flex-1 overflow-hidden pointer-events-none md:ml-4"
+              style={{ maskImage: 'linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent)' }}
+            >
+              <motion.div
+                animate={{ x: ["0%", "-12.5%"] }}
+                transition={{
+                  duration: 30,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="flex items-center gap-12 w-max"
+              >
+                {[...stackItems, ...stackItems, ...stackItems, ...stackItems, ...stackItems, ...stackItems, ...stackItems, ...stackItems].map((item, index) => (
+                  <div key={index} className="flex items-center opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+                    {item.type === "image" ? (
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        className="h-8 w-auto object-contain brightness-0 invert"
+                        style={{ transform: `scale(${item.scale || 1})` }}
+                      />
+                    ) : (
+                      <span className="text-white text-[13px] font-mono tracking-tighter whitespace-nowrap uppercase">
+                        {item.content}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </motion.div>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-3">
             <div className="flex -space-x-2">
               {[1, 2, 3].map(i => (
                 <div key={i} className="w-5 h-5 rounded-full border border-[#060D14] bg-[#2BA99B]/20" />
               ))}
             </div>
-            <span className="text-[10px] font-mono text-white/30">
-              +50 Projets déploies
+            <span className="text-[12px] font-mono text-white/30">
+              +10 Projets déployés
             </span>
           </div>
         </div>

@@ -37,9 +37,10 @@ interface CardProps {
   isDistributed: boolean;
   isFocused: boolean;
   onFocus: () => void;
+  onMouseEnter: () => void;
 }
 
-const Card = ({ product, index, totalCards, isDistributed, isFocused, onFocus }: CardProps) => {
+const Card = ({ product, index, totalCards, isDistributed, isFocused, onFocus, onMouseEnter }: CardProps) => {
   const centerOffset = (totalCards - 1) * 5;
   const defaultX = index * 10 - centerOffset;
   const defaultY = index * 2;
@@ -62,11 +63,12 @@ const Card = ({ product, index, totalCards, isDistributed, isFocused, onFocus }:
         e.stopPropagation();
         onFocus();
       }}
-      whileHover={{ 
-        scale: isFocused ? 1.1 : 1.05, 
+      onMouseEnter={onMouseEnter}
+      whileHover={{
+        scale: isFocused ? 1.1 : 1.05,
         y: isFocused ? 0 : (isDistributed ? -15 : defaultY - 10),
         rotate: isFocused ? 0 : (isDistributed ? spreadRotate * 1.05 : defaultRotate),
-        zIndex: 100 
+        zIndex: 100
       }}
       animate={{
         x: isFocused ? 0 : (isDistributed ? spreadX : defaultX),
@@ -100,27 +102,16 @@ const Card = ({ product, index, totalCards, isDistributed, isFocused, onFocus }:
       <div className="absolute inset-1 rounded-xl border border-neutral-200/50 bg-neutral-50/50 backdrop-blur-sm dark:border-neutral-700/50 dark:bg-neutral-900/50" />
       <div className="relative z-10 h-full flex flex-col">
         {/* Link Overlay */}
-        {product.link && (isDistributed || isFocused) && (
-          <a
-            href={product.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="absolute top-0 right-0 p-2 bg-white/50 dark:bg-black/50 rounded-full hover:scale-110 transition-transform z-20"
-            title="Voir le site"
-          >
-            <ExternalLink size={16} className="text-[#2BA99B]" />
-          </a>
-        )}
-        
-        <dl className="mb-4 grid grid-cols-4 justify-center gap-2">
+
+
+        {/* <dl className="mb-4 grid grid-cols-4 justify-center gap-2">
           {product.specs.map((spec) => (
             <div className="flex flex-col items-start text-left text-[10px]" key={spec.label}>
               <dd className="w-full text-left font-medium text-gray-500 dark:text-gray-400">{spec.value}</dd>
               <dt className="mb-0.5 w-full text-left text-gray-900 dark:text-gray-100">{spec.label}</dt>
             </div>
           ))}
-        </dl>
+        </dl> */}
         <div className="aspect-[16/11] w-full overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/50 shadow-inner">
           <img alt={product.title} className="h-full w-full object-cover" src={product.image} />
         </div>
@@ -134,6 +125,21 @@ const Card = ({ product, index, totalCards, isDistributed, isFocused, onFocus }:
           <p className="mt-2 text-left text-gray-500 text-xs dark:text-gray-400 line-clamp-2">
             {product.description || "Solution digitale innovante réalisée par TÀGG Group."}
           </p>
+          
+          {product.link && (
+            <div className="mt-4 pt-4 border-t border-neutral-100 dark:border-neutral-800">
+              <a
+                href={product.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#2BA99B] hover:text-[#1A8A7D] transition-colors group"
+              >
+                Voir le projet
+                <ExternalLink size={12} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </motion.div>
@@ -142,10 +148,11 @@ const Card = ({ product, index, totalCards, isDistributed, isFocused, onFocus }:
 
 interface CardStackProps {
   items: Product[];
+  onHover?: (product: Product | null) => void;
   className?: string;
 }
 
-export function CardStack({ items, className }: CardStackProps) {
+export function CardStack({ items, className, onHover }: CardStackProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
 
@@ -159,6 +166,7 @@ export function CardStack({ items, className }: CardStackProps) {
       onMouseLeave={() => {
         setIsHovered(false);
         setFocusedIndex(null);
+        onHover?.(null);
       }}
     >
       {items.map((product, index) => (
@@ -167,6 +175,7 @@ export function CardStack({ items, className }: CardStackProps) {
           isDistributed={isHovered}
           isFocused={focusedIndex === index}
           onFocus={() => setFocusedIndex(focusedIndex === index ? null : index)}
+          onMouseEnter={() => onHover?.(product)}
           key={product.id}
           product={product}
           totalCards={items.length}
