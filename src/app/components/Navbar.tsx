@@ -34,7 +34,17 @@ export function Navbar() {
 
   const scrollTo = (href: string) => {
     const id = href.replace("#", "");
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const element = document.getElementById(id);
+    if (element) {
+      const offset = scrolled ? 80 : 100;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
     setMenuOpen(false);
   };
 
@@ -111,7 +121,8 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed top-[72px] md:top-24 left-0 right-0 z-[190] bg-[#060D14]/98 backdrop-blur-xl border-b border-white/[0.08] overflow-hidden md:hidden"
+            className={`fixed left-0 right-0 z-[190] bg-[#060D14]/98 backdrop-blur-xl border-b border-white/[0.08] overflow-hidden md:hidden transition-all duration-500 ${scrolled ? "top-[72px]" : "top-[88px]"
+              }`}
           >
             <div className="flex flex-col gap-1 p-6">
               {navLinks.map((link) => (

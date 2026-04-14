@@ -3,7 +3,7 @@ import { useRef, useEffect } from "react";
 import { CheckCircle, Clock, Star, Layers } from "lucide-react";
 
 const stats = [
-  { value: 120, suffix: "+", label: "Projets livrés", icon: CheckCircle, color: "#2BA99B" },
+  { value: 10, suffix: "+", label: "Projets livrés", icon: CheckCircle, color: "#2BA99B" },
   { value: 48, suffix: "h", label: "Délai moyen de démarrage", icon: Clock, color: "#E05742" },
   { value: 98, suffix: "%", label: "Clients satisfaits", icon: Star, color: "#F5A623" },
   { value: 6, suffix: "", label: "Expertises digitales", icon: Layers, color: "#2BA99B" },
