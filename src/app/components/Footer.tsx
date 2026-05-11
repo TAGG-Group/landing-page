@@ -25,10 +25,10 @@ const footerLinks = {
 };
 
 const socials = [
-  { icon: Linkedin, href: "#" },
-  { icon: Twitter, href: "#" },
-  { icon: Facebook, href: "#" },
-  { icon: Instagram, href: "#" },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/tagg-group" },
+  // { icon: Twitter, href: "https://twitter.com/TaggGroupe" },
+  { icon: Facebook, href: "https://www.facebook.com/profile.php?id=61582205431765" },
+  { icon: Instagram, href: "https://www.instagram.com/tagg_groupe/" },
 ];
 
 export function Footer() {
@@ -63,6 +63,8 @@ export function Footer() {
                 <a
                   key={i}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-9 h-9 rounded-full border border-white/10 hover:border-[#2BA99B] hover:bg-[#2BA99B]/10 flex items-center justify-center transition-all duration-200 text-white/40 hover:text-[#2BA99B]"
                 >
                   <Icon size={15} />
